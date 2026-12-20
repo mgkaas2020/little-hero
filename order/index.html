@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<title>حكايات الأطفال — طلب حكاية</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f4efec;color:#251f21;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+  .card{background:#fff;border-radius:24px;padding:22px 18px 24px;box-shadow:0 8px 30px rgba(37,31,33,.07)}
+  h1{font-size:25px;margin:0 0 2px;font-weight:700;letter-spacing:0}
+  .fact{color:#73a89a;font-weight:700;font-size:13px;margin:0 0 12px}
+  .intro{margin:0;color:#585254;font-size:14.5px}
+  label{display:block;font-size:13px;color:#585254;margin:18px 0 7px}
+  input[type=text],textarea{width:100%;padding:13px 12px;border:1px solid #eae9ea;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#251f21;-webkit-appearance:none}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:#73a89a;box-shadow:0 0 0 3px rgba(115,168,154,.16)}
+  textarea{resize:vertical;min-height:52px}
+  .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .choices label{display:inline-flex;align-items:center;gap:8px;border:1px solid #eae9ea;border-radius:999px;padding:11px 15px;margin:0;font-size:14.5px;color:#251f21;min-height:46px;background:#fbf9f8}
+  .choices input{accent-color:#73a89a;margin:0;width:17px;height:17px}
+  .choices label:has(input:checked){border-color:#73a89a;background:#eef6f4}
+  .drop{display:block;border:1.5px dashed #cfcaca;border-radius:14px;background:#fbf9f8;padding:16px 12px;text-align:center;cursor:pointer}
+  .drop strong{display:block;font-size:14.5px;color:#251f21;font-weight:600}
+  .drop span{display:block;font-size:12.5px;color:#7c7576;margin-top:3px}
+  .drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .thumb{position:relative;border-radius:12px;overflow:hidden;background:#f4efec;aspect-ratio:1/1}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb button{position:absolute;top:5px;left:5px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(37,31,33,.72);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
+  .note{color:#585254;font-size:12.5px;margin:8px 0 0}
+  button.send{margin-top:24px;width:100%;padding:16px;border:0;border-radius:999px;background:#251f21;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:52px}
+  button.send:disabled{opacity:.55}
+  .err{color:#c0392b;font-size:14px;margin:12px 0 0}
+  .sending{display:none;margin-top:14px;color:#585254;font-size:14px}
+  .sending.on{display:block}
+  .done{display:none;text-align:center;padding:8px 4px 4px}
+  .done.on{display:block}
+  .tick{width:56px;height:56px;border-radius:50%;background:#1f7a5c;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;margin:6px auto 14px}
+  .done h2{font-size:20px;margin:0 0 8px}
+  .done p{color:#585254;margin:0 0 4px;font-size:15px}
+  .done .name{font-weight:700;color:#251f21}
+  .again{margin-top:18px;background:none;border:1px solid #eae9ea;border-radius:999px;padding:11px 18px;font:inherit;font-size:14px;color:#585254;cursor:pointer}
+  iframe.target{width:100%;height:0;border:0;display:block}
+  iframe.target.show{height:210px;margin-top:14px;border:1px solid #eae9ea;border-radius:14px;background:#fff}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  @media (prefers-color-scheme: dark){
+    body{background:#171416;color:#f2eeee}
+    .card{background:#211d1f;box-shadow:none}
+    .intro,label,.note,.sending,.done p{color:#b3abac}
+    input[type=text],textarea{background:#211d1f;border-color:#3a3436;color:#f2eeee}
+    .drop{background:#262123;border-color:#3f393b}
+    .drop strong{color:#f2eeee}
+    .choices label{background:#262123;border-color:#3a3436;color:#f2eeee}
+    button.send{background:#f2eeee;color:#171416}
+    .again{border-color:#3a3436;color:#b3abac}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div id="formBox">
+      <h1>حكايات الأطفال</h1>
+      <p class="fact">حكاية على مقاس طفلك</p>
+      <p class="intro">اكتب اسم الطفل وأكتر حاجة بيحبها، ارفع صوره، وعلّم على اللي تحب تعمله.</p>
+
+      <form id="f" novalidate>
+        <label for="child">اسم الطفل</label>
+        <input type="text" id="child" name="child" autocomplete="off" maxlength="80">
+
+        <label for="loves">أكتر حاجة بيحبها</label>
+        <textarea id="loves" name="loves" rows="2" maxlength="400" placeholder="مثال: سبايدر مان، أو القطط، أو البحر"></textarea>
+
+        <label>تحب تعمله إيه؟</label>
+        <div class="choices">
+          <label><input type="checkbox" name="output" value="فيديو">فيديو</label>
+          <label><input type="checkbox" name="output" value="قصة مطبوعة">قصة مطبوعة</label>
+          <label><input type="checkbox" name="output" value="كتاب تلوين">كتاب تلوين</label>
+        </div>
+
+        <label for="photos">صور الطفل</label>
+        <label class="drop" for="photos">
+          <strong id="dropTitle">ارفع صور من تليفونك</strong>
+          <span>لحد ٦ صور · صورة للطفل أو معاه أهله وأصحابه</span>
+          <input type="file" id="photos" accept="image/*" multiple>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="note" id="photoNote">الصور بتتحفظ في درايف في فولدر «صور الأطفال».</p>
+
+        <label for="family">أسماء اللي في الصور (اختياري)</label>
+        <input type="text" id="family" name="family" autocomplete="off" maxlength="600" placeholder="مثال: ماما سارة، أخوه يوسف، صاحبه علي">
+
+        <div class="hp" aria-hidden="true"><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+        <button class="send" id="send" type="submit">ابعت الطلب</button>
+        <div class="sending" id="sending">بيتبعت… ثانية واحدة.</div>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </div>
+
+    <div class="done" id="done">
+      <div class="tick">✓</div>
+      <h2>وصل الطلب</h2>
+      <p>وصلني طلب <span class="name" id="doneName"></span>.</p>
+      <p id="donePhotos"></p>
+      <p>هبدأ الشغل عليه، وهتلاقي لينك النتيجة على درايف.</p>
+      <button class="again" id="again" type="button">اطلب حكاية تانية</button>
+    </div>
+
+    <iframe class="target" id="target" name="lh-target" title="تأكيد الطلب"></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwaT3la_0bXY6YHwQFRZCtjfMgmEdJRzQ7jeHU3r_d4bLNttvujGBF8Jv4kXxyEb9Fl/exec';
+  var MAX_PHOTOS = 6;
+  var MAX_EDGE = 1600;
+  var files = [];
+  var sending = false;
+  var timer = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var err = $('err'), sendingEl = $('sending'), sendBtn = $('send'), target = $('target');
+
+  function showErr(msg){ err.textContent = msg || ''; }
+  function clearErr(){ err.textContent = ''; }
+
+  function renderThumbs(){
+    var box = $('thumbs');
+    box.innerHTML = '';
+    files.forEach(function(item, i){
+      var d = document.createElement('div');
+      d.className = 'thumb';
+      var img = document.createElement('img');
+      img.src = item.preview;
+      img.alt = 'صورة ' + (i+1);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label','امسح الصورة');
+      b.textContent = '×';
+      b.onclick = function(){ files.splice(i,1); renderThumbs(); };
+      d.appendChild(img); d.appendChild(b); box.appendChild(d);
+    });
+    $('dropTitle').textContent = files.length ? ('اترفعت ' + files.length + ' من ' + MAX_PHOTOS + ' صور') : 'ارفع صور من تليفونك';
+  }
+
+  $('photos').addEventListener('change', function(e){
+    clearErr();
+    var picked = Array.prototype.slice.call(e.target.files || []);
+    if (!picked.length) return;
+    var room = MAX_PHOTOS - files.length;
+    if (room <= 0){ showErr('الحد الأقصى ' + MAX_PHOTOS + ' صور. امسح صورة قبل ما ترفع غيرها.'); e.target.value=''; return; }
+    var take = picked.slice(0, room);
+    if (picked.length > room) showErr('الحد الأقصى ' + MAX_PHOTOS + ' صور، خدت أول ' + room + '.');
+    take.forEach(function(file){
+      var item = { file: file, preview: '', name: file.name || 'photo.jpg', type: file.type || 'image/jpeg', data: '' };
+      files.push(item);
+      var url = URL.createObjectURL(file);
+      item.preview = url;
+      renderThumbs();
+    });
+    e.target.value = '';
+    renderThumbs();
+  });
+
+  function shrink(file){
+    return new Promise(function(resolve){
+      var reader = new FileReader();
+      reader.onerror = function(){ resolve(null); };
+      reader.onload = function(){
+        var dataUrl = String(reader.result || '');
+        var comma = dataUrl.indexOf(',');
+        if (comma < 0){ resolve(null); return; }
+        var raw = dataUrl.slice(comma + 1);
+        var img = new Image();
+        img.onerror = function(){ resolve({ name: file.name || 'photo.jpg', type: file.type || 'image/jpeg', data: raw }); };
+        img.onload = function(){
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h || (Math.max(w,h) <= MAX_EDGE && file.size <= 900000)){
+            resolve({ name: file.name || 'photo.jpg', type: file.type || 'image/jpeg', data: raw });
+            return;
+          }
+          var scale = Math.min(1, MAX_EDGE / Math.max(w,h));
+          var c = document.createElement('canvas');
+          c.width = Math.round(w*scale); c.height = Math.round(h*scale);
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          var out = c.toDataURL('image/jpeg', 0.85);
+          resolve({ name: String(file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: out.slice(out.indexOf(',')+1) });
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function submitViaIframe(payload){
+    var f = document.createElement('form');
+    f.method = 'POST';
+    f.action = EXEC;
+    f.target = 'lh-target';
+    f.style.display = 'none';
+    var ta = document.createElement('textarea');
+    ta.name = 'payload';
+    ta.value = JSON.stringify(payload);
+    f.appendChild(ta);
+    document.body.appendChild(f);
+    f.submit();
+    setTimeout(function(){ f.parentNode && f.parentNode.removeChild(f); }, 0);
+  }
+
+  function done(ok, name, photos, message){
+    sending = false;
+    clearTimeout(timer);
+    sendingEl.classList.remove('on');
+    if (ok){
+      $('doneName').textContent = name || '';
+      $('donePhotos').textContent = photos ? ('واتحفظت ' + photos + ' صورة في درايف.') : '';
+      $('formBox').style.display = 'none';
+      $('done').classList.add('on');
+      target.classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      sendBtn.disabled = false;
+      showErr(message || 'ماحصلش إرسال. جرّب تبعته تاني.');
+    }
+  }
+
+  window.addEventListener('message', function(ev){
+    var d = ev.data;
+    if (!d || typeof d !== 'object' || d.lh !== 'order') return;
+    done(!!d.ok, d.child, d.photos, d.message);
+  });
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (sending) return;
+    clearErr();
+    if ($('website').value) return;
+
+    var child = $('child').value.trim();
+    var loves = $('loves').value.trim();
+    var family = $('family').value.trim();
+    var boxes = document.querySelectorAll('input[name=output]:checked');
+    var outputs = [];
+    for (var i = 0; i < boxes.length; i++) outputs.push(boxes[i].value);
+
+    if (!child) { showErr('اكتب اسم الطفل الأول.'); $('child').focus(); return; }
+    if (!loves) { showErr('اكتب أكتر حاجة بيحبها.'); $('loves').focus(); return; }
+    if (!outputs.length) { showErr('علّم على حاجة واحدة على الأقل: فيديو، قصة مطبوعة، أو كتاب تلوين.'); return; }
+
+    sending = true;
+    sendBtn.disabled = true;
+    sendingEl.classList.add('on');
+
+    var jobs = files.map(function(item){ return shrink(item.file); });
+    Promise.all(jobs).then(function(list){
+      var photos = list.filter(function(p){ return p && p.data; });
+      submitViaIframe({ child: child, loves: loves, family: family, outputs: outputs, photos: photos, page: 'little-hero' });
+      timer = setTimeout(function(){
+        if (!sending) return;
+        sendingEl.classList.remove('on');
+        target.classList.add('show');
+        showErr('خد وقت أكتر من المتوقع. لو التأكيد اللي تحت مش باين، ابعت الطلب تاني.');
+        sendBtn.disabled = false;
+        sending = false;
+      }, 30000);
+    });
+  });
+
+  $('again').addEventListener('click', function(){
+    $('done').classList.remove('on');
+    $('formBox').style.display = '';
+    files = []; renderThumbs();
+    $('child').value = ''; $('loves').value = ''; $('family').value = '';
+    var bx = document.querySelectorAll('input[name=output]');
+    for (var b = 0; b < bx.length; b++) bx[b].checked = false;
+    clearErr();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

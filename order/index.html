@@ -45,7 +45,7 @@
   .again{margin-top:18px;background:none;border:1px solid #eae9ea;border-radius:999px;padding:11px 18px;font:inherit;font-size:14px;color:#585254;cursor:pointer}
   iframe.target{width:100%;height:0;border:0;display:block}
   iframe.target.show{height:210px;margin-top:14px;border:1px solid #eae9ea;border-radius:14px;background:#fff}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .hp{position:absolute;inset:auto;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   @media (prefers-color-scheme: dark){
     body{background:#171416;color:#f2eeee}
     .card{background:#211d1f;box-shadow:none}
@@ -280,3 +280,4 @@
 </script>
 </body>
 </html>
+

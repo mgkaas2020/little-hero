@@ -46,6 +46,16 @@
   iframe.target{width:100%;height:0;border:0;display:block}
   iframe.target.show{height:210px;margin-top:14px;border:1px solid #eae9ea;border-radius:14px;background:#fff}
   .hp{position:absolute;inset:auto;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .sample{margin:16px 0 0}
+  .sample img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #eae9ea}
+  .sample p{margin:7px 0 0;font-size:12px;color:#777071;text-align:center}
+  .facts{margin:14px 0 0;padding:12px 14px;border:1px solid #eae9ea;border-radius:14px;background:#fbf9f8}
+  .facts .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:14.5px;line-height:1.6}
+  .facts .row + .row{margin-top:6px;padding-top:6px;border-top:1px solid #eee9e8}
+  .facts .row span{color:#585254}
+  .facts .row b{font-weight:700;color:#251f21}
+  .facts small{display:block;margin-top:8px;color:#777071;font-size:12px;line-height:1.5}
+  .facts .head{display:block;font-size:12.5px;font-weight:700;color:#4f7e72;margin:0 0 8px}
   @media (prefers-color-scheme: dark){
     body{background:#171416;color:#f2eeee}
     .card{background:#211d1f;box-shadow:none}
@@ -59,6 +69,13 @@
     .fact{color:#73a89a}
     .drop span{color:#b3abac}
     .err{color:#d96255}
+    .sample img{border-color:#3f393b}
+    .sample p{color:#b3abac}
+    .facts{background:#262123;border-color:#3f393b}
+    .facts .row span,.facts small{color:#b3abac}
+    .facts .row b{color:#f2eeee}
+    .facts .row + .row{border-top-color:#3a3436}
+    .facts .head{color:#73a89a}
   }
 </style>
 </head>
@@ -69,6 +86,20 @@
       <h1>حكايات الأطفال</h1>
       <p class="fact">حكاية على مقاس طفلك</p>
       <p class="intro">اكتب اسم الطفل وأكتر حاجة بيحبها، ارفع صوره، وعلّم على اللي تحب تعمله.</p>
+
+      <div class="sample">
+        <img src="../story-page-2.jpg" alt="صفحة من الحكاية اللي بتوصلك" loading="lazy" width="851" height="658">
+        <p>صفحة من الحكاية اللي بتوصلك</p>
+      </div>
+
+      <div class="facts">
+        <span class="head">التسليم والسعر</span>
+        <p class="row"><span>التسليم</span><b>٣ أيام</b></p>
+        <p class="row"><span>فيديو</span><b>150 جنيه</b></p>
+        <p class="row"><span>قصة مطبوعة</span><b>175 جنيه</b></p>
+        <p class="row"><span>كتاب تلوين</span><b>79 جنيه</b></p>
+        <small>أسعار المطبوع مبدئية، والشحن مش داخل السعر.</small>
+      </div>
 
       <form id="f" novalidate>
         <label for="child">اسم الطفل</label>
@@ -91,8 +122,7 @@
           <input type="file" id="photos" accept="image/*" multiple>
         </label>
         <div class="thumbs" id="thumbs"></div>
-        <p class="note" id="photoNote">الصور بتتحفظ في درايف في فولدر «صور الأطفال».</p>
-        <p style="margin:10px 0 0;padding:10px 12px;border:1px solid #e4dedd;border-radius:12px;background:#fbf9f8;color:#251f21;font-size:14px;font-weight:700;line-height:1.6">الصورة بتستخدم لصناعة شخصية الحكاية والألعاب بس، ومش بتتنشر.</p>
+        <p class="note" id="photoNote">الصور محتاجة عشان نرسم الطفل بملامحه، وبتتحفظ في فولدر خاص، ومش بتتنشر، وبتتمسح بعد التسليم.</p>
 
         <label for="family">أسماء اللي في الصور (اختياري)</label>
         <input type="text" id="family" name="family" autocomplete="off" maxlength="600" placeholder="مثال: ماما سارة، أخوه يوسف، صاحبه علي">
@@ -110,7 +140,7 @@
       <h2>وصل الطلب</h2>
       <p>وصلني طلب <span class="name" id="doneName"></span>.</p>
       <p id="donePhotos"></p>
-      <p>هبدأ الشغل عليه، وهتلاقي لينك النتيجة على درايف.</p>
+      <p>هبدأ الشغل عليه، والنتيجة توصلك خلال ٣ أيام على درايف.</p>
       <button class="again" id="again" type="button">اطلب حكاية تانية</button>
     </div>
 
